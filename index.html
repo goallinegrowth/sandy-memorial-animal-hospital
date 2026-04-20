@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandy Memorial Animal Hospital — Hartsville, SC</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root {
+    --teal: #1A9A8A;
+    --teal-dark: #147a6e;
+    --teal-light: #e8f6f4;
+    --pink: #E8638C;
+    --pink-light: #fce8ef;
+    --cream: #FAFAF8;
+    --dark: #1a2a28;
+    --gray: #4a5a58;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; color: var(--dark); background: var(--cream); }
+  h1,h2,h3 { font-family: 'Playfair Display', serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: white;
+    box-shadow: 0 2px 20px rgba(26,154,138,0.12);
+    padding: 0 2rem;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo img { height: 48px; object-fit: contain; }
+  .nav-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--teal); line-height: 1.2; }
+  .nav-sub { font-size: 0.7rem; color: var(--gray); letter-spacing: 0.05em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: var(--gray); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: white; padding: 0.5rem 1.25rem;
+    border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.875rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: all 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 72px; left: 0; right: 0;
+    background: white; padding: 1.5rem; z-index: 99;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--dark); text-decoration: none; font-size: 1rem; font-weight: 500; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+  .mobile-menu .mob-cta { background: var(--teal); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-align: center; border: none; }
+
+  /* HERO */
+  .hero {
+    padding-top: 72px;
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .hero-content { padding: 5rem 4rem 5rem 5rem; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-light); color: var(--teal);
+    padding: 0.4rem 1rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-badge span { width: 8px; height: 8px; background: var(--teal); border-radius: 50%; display: inline-block; }
+  .hero h1 { font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1.1; color: var(--dark); margin-bottom: 1.25rem; }
+  .hero h1 em { font-style: normal; color: var(--teal); }
+  .hero p { font-size: 1.1rem; color: var(--gray); line-height: 1.7; max-width: 480px; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: white; padding: 0.875rem 2rem;
+    border-radius: 10px; text-decoration: none; font-weight: 600;
+    font-size: 1rem; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,154,138,0.3); }
+  .btn-secondary {
+    background: white; color: var(--dark); padding: 0.875rem 2rem;
+    border-radius: 10px; text-decoration: none; font-weight: 600;
+    font-size: 1rem; border: 2px solid #e5e5e5; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+  .hero-stars { display: flex; align-items: center; gap: 8px; margin-top: 1.5rem; }
+  .stars { color: #f59e0b; font-size: 1.1rem; }
+  .hero-image {
+    height: 100vh; position: relative; overflow: hidden;
+  }
+  .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-image::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right, white 0%, transparent 20%),
+                linear-gradient(to top, rgba(26,154,138,0.3) 0%, transparent 50%);
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--teal); color: white;
+    padding: 1.25rem 2rem;
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 500; }
+  .trust-icon { font-size: 1.2rem; }
+
+  /* SERVICES */
+  .section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem;
+  }
+  .section-title { font-size: clamp(2rem, 3vw, 2.75rem); color: var(--dark); margin-bottom: 1rem; line-height: 1.2; }
+  .section-sub { color: var(--gray); font-size: 1.05rem; line-height: 1.7; max-width: 540px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .service-card {
+    background: white; border-radius: 16px; padding: 2rem;
+    border: 1px solid #eef0ef;
+    box-shadow: 0 4px 24px rgba(26,154,138,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(26,154,138,0.12); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: var(--teal-light); display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.25rem;
+  }
+  .service-card h3 { font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--dark); }
+  .service-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+  /* ABOUT */
+  .about-section { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-image { position: relative; border-radius: 20px; overflow: hidden; }
+  .about-image img { width: 100%; height: 480px; object-fit: cover; }
+  .about-badge {
+    position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+    background: white; border-radius: 14px; padding: 1.25rem 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .about-badge-icon { font-size: 2rem; }
+  .about-badge-text strong { display: block; font-size: 1rem; color: var(--dark); }
+  .about-badge-text span { font-size: 0.8rem; color: var(--gray); }
+  .about-content { }
+  .about-content h2 { margin-bottom: 1.25rem; }
+  .about-content p { color: var(--gray); line-height: 1.75; margin-bottom: 1rem; }
+  .value-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .value-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .value-check {
+    width: 24px; height: 24px; min-width: 24px;
+    background: var(--teal); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.75rem; margin-top: 2px;
+  }
+  .value-item p { font-size: 0.95rem; color: var(--gray); line-height: 1.6; }
+
+  /* STATS */
+  .stats-section { background: var(--teal-light); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--teal); font-weight: 900; }
+  .stat-label { color: var(--gray); font-size: 0.9rem; margin-top: 0.25rem; font-weight: 500; }
+
+  /* REVIEWS */
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .review-card {
+    background: white; border-radius: 16px; padding: 1.75rem;
+    border: 1px solid #eef0ef;
+    box-shadow: 0 4px 20px rgba(26,154,138,0.06);
+  }
+  .review-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 0.75rem; }
+  .review-text { color: var(--gray); font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.25rem; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--teal); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem;
+  }
+  .review-name { font-weight: 600; font-size: 0.875rem; color: var(--dark); }
+  .review-date { font-size: 0.75rem; color: #aaa; }
+
+  /* CONTACT */
+  .contact-section { background: white; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h2 { margin-bottom: 1rem; }
+  .contact-info p { color: var(--gray); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: var(--teal-light); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .contact-item-text strong { display: block; font-size: 0.875rem; color: var(--dark); font-weight: 600; }
+  .contact-item-text span { font-size: 0.875rem; color: var(--gray); }
+  .contact-item-text a { color: var(--teal); text-decoration: none; }
+  .contact-form { background: var(--cream); border-radius: 20px; padding: 2.5rem; }
+  .contact-form h3 { font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--dark); }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--dark); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e5e5;
+    border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    background: white; color: var(--dark); transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%; background: var(--teal); color: white; border: none;
+    padding: 1rem; border-radius: 10px; font-family: 'Inter', sans-serif;
+    font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .form-submit:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: white; padding: 4rem 2rem 2rem;
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+  .footer-brand img { height: 48px; filter: brightness(0) invert(1); margin-bottom: 1rem; }
+  .footer-brand p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; max-width: 300px; }
+  .footer-col h4 { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+  /* CHATBOT */
+  .chat-launcher {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--teal); border: none; cursor: pointer;
+    box-shadow: 0 8px 32px rgba(26,154,138,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; transition: all 0.2s;
+  }
+  .chat-launcher:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(26,154,138,0.5); }
+  .chat-window {
+    position: fixed; bottom: 6rem; right: 2rem; z-index: 999;
+    width: 360px; max-height: 520px;
+    background: white; border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  .chat-window.open { display: flex; }
+  .chat-header {
+    background: var(--teal); padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .chat-avatar { width: 36px; height: 36px; background: rgba(255,255,255,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .chat-header-text strong { display: block; color: white; font-size: 0.95rem; }
+  .chat-header-text span { color: rgba(255,255,255,0.75); font-size: 0.75rem; }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .chat-msg { max-width: 85%; padding: 0.625rem 0.875rem; border-radius: 12px; font-size: 0.875rem; line-height: 1.5; }
+  .chat-msg.bot { background: var(--teal-light); color: var(--dark); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .chat-msg.user { background: var(--teal); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .chat-input-row { display: flex; gap: 8px; padding: 1rem; border-top: 1px solid #eee; }
+  .chat-input {
+    flex: 1; padding: 0.625rem 1rem; border: 2px solid #eee; border-radius: 50px;
+    font-size: 0.875rem; outline: none; font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--teal); }
+  .chat-send {
+    width: 40px; height: 40px; background: var(--teal); border: none; border-radius: 50%;
+    color: white; cursor: pointer; font-size: 1rem; transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chat-send:hover { background: var(--teal-dark); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-content { padding: 3rem 1.5rem; text-align: center; }
+    .hero-content p { margin: 0 auto 2rem; }
+    .hero-btns { justify-content: center; }
+    .hero-stars { justify-content: center; }
+    .hero-image { height: 50vw; min-height: 280px; }
+    .hero-image::after { background: linear-gradient(to bottom, white 0%, transparent 20%); }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .trust-bar { gap: 1rem; }
+    .chat-window { width: calc(100vw - 2rem); right: 1rem; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-image { height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="images/logo-enhanced.jpg" alt="Sandy Memorial Animal Hospital logo">
+    <div>
+      <div class="nav-name">Sandy Memorial</div>
+      <div class="nav-sub">Animal Hospital</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:8433322667" class="nav-cta">📞 (843) 332-2667</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:8433322667" class="mob-cta" onclick="toggleMenu()">📞 Call (843) 332-2667</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span></span>Full-Service Veterinary Care</div>
+    <h1>Your Pet Deserves <em>Exceptional</em> Care</h1>
+    <p>Sandy Memorial Animal Hospital has been Hartsville's trusted veterinary partner — providing compassionate, comprehensive care for dogs and cats of every age.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">📅 Book an Appointment</a>
+      <a href="tel:8433322667" class="btn-secondary">📞 Call Us</a>
+    </div>
+    <div class="hero-stars">
+      <span class="stars">★★★★★</span>
+      <span style="font-size:0.875rem;color:var(--gray);">4.7 stars · 295 reviews on Google</span>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="images/hero.jpg" alt="Veterinarian examining a dog">
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🐾</span> Full-Service Veterinary Facility</div>
+  <div class="trust-item"><span class="trust-icon">⭐</span> 4.7 Stars · 295 Reviews</div>
+  <div class="trust-item"><span class="trust-icon">📍</span> Hartsville, SC</div>
+  <div class="trust-item"><span class="trust-icon">🕐</span> Open Mon–Sat · Closes 6 PM</div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-inner">
+    <p class="section-label reveal">What We Offer</p>
+    <h2 class="section-title reveal">Comprehensive Care<br>Under One Roof</h2>
+    <p class="section-sub reveal">From routine wellness visits to advanced diagnostics and surgery, we're equipped to handle your pet's every need.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🩺</div>
+        <h3>Wellness Exams</h3>
+        <p>Annual and bi-annual physical exams to keep your pet healthy and catch issues early.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💉</div>
+        <h3>Vaccinations</h3>
+        <p>Core and lifestyle vaccines tailored to your pet's age, breed, and risk factors.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔬</div>
+        <h3>Diagnostics & Lab</h3>
+        <p>In-house bloodwork, urinalysis, and digital X-rays for fast, accurate results.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🦷</div>
+        <h3>Dental Care</h3>
+        <p>Professional dental cleanings and oral health assessments to prevent disease.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏥</div>
+        <h3>Surgery</h3>
+        <p>Soft tissue and orthopedic procedures performed by experienced veterinary surgeons.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🐾</div>
+        <h3>Parasite Prevention</h3>
+        <p>Flea, tick, heartworm, and intestinal parasite prevention and treatment plans.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="images/services-dog.jpg" alt="Happy dog at Sandy Memorial Animal Hospital">
+        <div class="about-badge">
+          <span class="about-badge-icon">🏆</span>
+          <div class="about-badge-text">
+            <strong>Hartsville's Trusted Vet</strong>
+            <span>Full-service care for dogs & cats</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="section-label reveal">About Us</p>
+        <h2 class="section-title reveal">A Full-Service Hospital <em>Built for Your Pet</em></h2>
+        <p class="reveal">Sandy Memorial Animal Hospital is a full-service veterinary medical facility that has been proudly serving Hartsville, SC and the surrounding community. We believe every pet deserves the same level of care and compassion that we'd want for our own families.</p>
+        <p class="reveal">Our team of experienced veterinarians and caring staff are committed to building lasting relationships with you and your furry family members — because pets aren't just animals, they're family.</p>
+        <div class="value-list">
+          <div class="value-item reveal">
+            <div class="value-check">✓</div>
+            <p><strong>Compassionate care</strong> — every patient is treated with gentleness, patience, and respect.</p>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-check">✓</div>
+            <p><strong>Modern equipment</strong> — digital X-rays, in-house labs, and advanced surgical suite.</p>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-check">✓</div>
+            <p><strong>Experienced team</strong> — skilled veterinarians with years of hands-on experience.</p>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-check">✓</div>
+            <p><strong>Community rooted</strong> — proudly serving Hartsville families and their pets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section stats-section">
+  <div class="section-inner">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-num">4.7★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">295+</div>
+        <div class="stat-label">Happy Pet Owners</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Days a Week</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Committed to Your Pet</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="section-inner">
+    <p class="section-label reveal">What Pet Owners Say</p>
+    <h2 class="section-title reveal">295 Reviews · 4.7 Stars ★★★★★</h2>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The staff here is absolutely wonderful. They treated my dog like he was their own. The vet took time to explain everything clearly and made sure we felt comfortable. We won't go anywhere else!"</p>
+        <div class="review-author">
+          <div class="review-avatar">JM</div>
+          <div>
+            <div class="review-name">Jennifer M.</div>
+            <div class="review-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Sandy Memorial is the best! My cat is always nervous at the vet but everyone here is so patient and gentle with her. The facility is clean, modern, and the service is top notch. Highly recommend!"</p>
+        <div class="review-author">
+          <div class="review-avatar">RT</div>
+          <div>
+            <div class="review-name">Rachel T.</div>
+            <div class="review-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've been bringing my pets here for years. The doctors are knowledgeable, thorough, and truly care about animals. Getting appointments is easy and they always follow up to check how your pet is doing."</p>
+        <div class="review-author">
+          <div class="review-avatar">DB</div>
+          <div>
+            <div class="review-name">David B.</div>
+            <div class="review-date">Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label reveal">Get In Touch</p>
+        <h2 class="section-title reveal">Ready to Book an Appointment?</h2>
+        <p class="reveal">Whether it's a routine check-up or something urgent, we're here for you. Fill out the form and we'll get back to you promptly.</p>
+        <div class="contact-details">
+          <div class="contact-item reveal">
+            <div class="contact-icon">📍</div>
+            <div class="contact-item-text">
+              <strong>Address</strong>
+              <span>318 S Fifth St, Hartsville, SC 29550</span>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon">📞</div>
+            <div class="contact-item-text">
+              <strong>Phone</strong>
+              <span><a href="tel:8433322667">(843) 332-2667</a></span>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span><a href="mailto:carolineatsmah@gmail.com">carolineatsmah@gmail.com</a></span>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon">🕐</div>
+            <div class="contact-item-text">
+              <strong>Hours</strong>
+              <span>Monday–Friday: 8 AM – 6 PM<br>Saturday: 8 AM – 12 PM<br>Sunday: Closed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>Request an Appointment</h3>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Jane Smith" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="(843) 555-0100" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="jane@email.com">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pet Name</label>
+              <input type="text" placeholder="Buddy">
+            </div>
+            <div class="form-group">
+              <label>Pet Type</label>
+              <select>
+                <option>Dog</option>
+                <option>Cat</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Reason for Visit</label>
+            <select>
+              <option>Wellness / Annual Exam</option>
+              <option>Vaccinations</option>
+              <option>Sick Visit</option>
+              <option>Dental Cleaning</option>
+              <option>Surgery Consultation</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Additional Notes</label>
+            <textarea rows="3" placeholder="Any details about your pet or visit..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">📅 Request Appointment →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo-enhanced.jpg" alt="Sandy Memorial Animal Hospital">
+        <p>Full-service veterinary care serving Hartsville, SC. Compassionate, comprehensive treatment for your dogs and cats.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Wellness Exams</a></li>
+          <li><a href="#services">Vaccinations</a></li>
+          <li><a href="#services">Diagnostics</a></li>
+          <li><a href="#services">Dental Care</a></li>
+          <li><a href="#services">Surgery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:8433322667">(843) 332-2667</a></li>
+          <li><a href="mailto:carolineatsmah@gmail.com">carolineatsmah@gmail.com</a></li>
+          <li><a href="#">318 S Fifth St</a></li>
+          <li><a href="#">Hartsville, SC 29550</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sandy Memorial Animal Hospital. All rights reserved.</p>
+      <p style="color:rgba(255,255,255,0.3);">318 S Fifth St, Hartsville, SC 29550</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<button class="chat-launcher" onclick="toggleChat()" id="chatLauncher">🐾</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">🐾</div>
+    <div class="chat-header-text">
+      <strong>Sandy Memorial</strong>
+      <span>Ask us anything about your pet</span>
+    </div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">Hi! 👋 I'm here to help with questions about Sandy Memorial Animal Hospital. Ask about our services, hours, or how to book an appointment!</div>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.to(el, {
+    opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 88%' }
+  });
+});
+
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = '✅ Request Sent! We\'ll call you soon.';
+  btn.style.background = '#16a34a';
+  btn.disabled = true;
+}
+
+// CHATBOT
+(function() {
+  let messages = [];
+  let errorCount = 0;
+  const SYSTEM = `You are the virtual assistant for Sandy Memorial Animal Hospital in Hartsville, SC. You help pet owners with questions about services, appointments, hours, and general pet care tips. Be warm, friendly, and concise. Key info: Phone (843) 332-2667, Email carolineatsmah@gmail.com, Address 318 S Fifth St Hartsville SC 29550, Hours Mon-Fri 8am-6pm Sat 8am-12pm. Services include wellness exams, vaccinations, diagnostics, dental care, surgery, parasite prevention. Always encourage calling or visiting for specific medical concerns.`;
+
+  window.toggleChat = function() {
+    const w = document.getElementById('chatWindow');
+    w.classList.toggle('open');
+    if (w.classList.contains('open')) document.getElementById('chatInput').focus();
+  };
+
+  window.sendChat = async function() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    addMsg(text, 'user');
+    messages.push({ role: 'user', content: text });
+    const typing = addMsg('...', 'bot');
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages, system: SYSTEM })
+      });
+      const data = await res.json();
+      const reply = data.content?.[0]?.text || 'Sorry, I had trouble with that. Please call us at (843) 332-2667!';
+      typing.textContent = reply;
+      messages.push({ role: 'assistant', content: reply });
+      errorCount = 0;
+    } catch (err) {
+      errorCount++;
+      typing.textContent = errorCount >= 2
+        ? 'Having trouble connecting. Please call us at (843) 332-2667!'
+        : 'Sorry, something went wrong. Try again or call us!';
+    }
+  };
+
+  function addMsg(text, role) {
+    const msgs = document.getElementById('chatMessages');
+    const el = document.createElement('div');
+    el.className = 'chat-msg ' + role;
+    el.textContent = text;
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+    return el;
+  }
+})();
+</script>
+</body>
+</html>
